@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>System Processing...</title>
+
+<style>
+  body {
+    background: black;
+    color: #00ff00;
+    font-family: monospace;
+    padding: 20px;
+    text-align: center;
+  }
+
+  .box {
+    border: 1px solid #00ff00;
+    padding: 10px;
+    margin-top: 20px;
+  }
+
+  #bar {
+    width: 0%;
+    height: 20px;
+    background: lime;
+  }
+
+  .glow {
+    color: red;
+    font-size: 28px;
+    text-shadow:
+      0 0 5px red,
+      0 0 10px red,
+      0 0 20px orange,
+      0 0 40px yellow;
+    animation: blink 1s infinite;
+  }
+
+  @keyframes blink {
+    50% { opacity: 0.6; }
+  }
+</style>
+</head>
+
+<body>
+
+<h3>⚠ Initializing Scan...</h3>
+<div class="box">
+  <div id="bar"></div>
+</div>
+
+<p id="text">Connecting...</p>
+
+<audio id="sound">
+  <source src="https://www.soundjay.com/button/sounds/button-3.mp3">
+</audio>
+
+<script>
+let progress = 0;
+let texts = [
+  "Accessing system...",
+  "Scanning files...",
+  "Analyzing data...",
+  "Finalizing..."
+];
+
+let run = setInterval(() => {
+  progress += 10;
+  document.getElementById("bar").style.width = progress + "%";
+  document.getElementById("text").innerText =
+    texts[Math.floor(Math.random() * texts.length)];
+
+  if (progress >= 100) {
+    clearInterval(run);
+    setTimeout(showFinal, 800);
+  }
+}, 600);
+
+function showFinal() {
+  document.getElementById("sound").play();
+  document.body.innerHTML = `
+    <div class="glow" id="type"></div>
+  `;
+
+  let message = 
+  "ONE ONLY EDITOR SHAHAL\nFROM 1st BCA 😎🔥\n\nAND FREE FIRE PRO PLAYER 🎮🔥";
+
+  let i = 0;
+  let typing = setInterval(() => {
+    document.getElementById("type").innerText =
+      message.slice(0, i);
+    i++;
+    if (i > message.length) clearInterval(typing);
+  }, 80);
+}
+</script>
+
+</body>
+  </html>
